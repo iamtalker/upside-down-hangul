@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뒤집는 한글</title><meta name="description" content="논문을 거꾸로 들면 곰국이 됩니다. 뒤집으면 다른 말이 되는 한글을 모두 찾아보았습니다">
+<meta property="og:title" content="뒤집는 한글"><meta property="og:description" content="논문을 거꾸로 들면 곰국이 됩니다. 이런 짝이 또 있을까요?"><meta property="og:type" content="website"><meta property="og:url" content="https://iamtalker.github.io/upside-down-hangul/">
+<style>:root{color-scheme:light dark;--bg:#fffdf5;--ink:#1f1d18;--sub:#6a6557;--line:#ddd7c4;--hot:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#1b1a17;--ink:#f1ede1;--sub:#aba590;--line:#3b382f;--hot:#ff9a8f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:640px;margin:auto;padding:36px 18px 60px}h1{font-size:1.8rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 8px}
+.by,.sub{color:var(--sub);font-size:.92rem}.by{margin-top:0}a{color:inherit}
+input{font:inherit;font-size:1.2rem;width:100%;max-width:340px;padding:8px 12px;border:1px solid var(--sub);border-radius:8px;background:transparent;color:inherit}
+#big{display:block;font:inherit;color:inherit;background:none;border:0;padding:0;margin:26px auto;font-size:clamp(3rem,20vw,7rem);font-weight:700;line-height:1.25;cursor:pointer;transition:transform .7s;max-width:100%;overflow-wrap:anywhere}#big.on{transform:rotate(180deg)}#big i{font-style:normal;color:var(--hot)}
+#msg{text-align:center;min-height:3.4em}button.w{font:inherit;font-size:1.15rem;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}.list{display:flex;flex-wrap:wrap;gap:8px}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#big{transition:none}}</style></head><body><main>
+<h1>뒤집는 한글</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
+<p>'논문'을 거꾸로 들면 '곰국'이 됩니다. 아래 글자를 눌러 뒤집어 보세요.</p>
+<button id="big" aria-describedby="msg">논문</button><p id="msg" role="status"></p>
+<label for="t">다른 말 넣어 보기</label><br><input id="t" maxlength="12" value="논문" autocomplete="off">
+<h2>이런 짝이 또 있을까</h2>
+<p>한국어 위키낱말사전의 표제어 <span id="n">412,013</span>개를 모두 뒤집어 보았습니다. 두 글자 이상이면서 뒤집어도 표제어인 짝은 다섯뿐입니다. 그중 넷은 같은 글자를 겹친 말이고, 서로 다른 글자로 된 짝은 논문과 곰국 하나입니다.</p>
+<div class="list" id="long"></div>
+<h2>한 글자 짝</h2><div class="list" id="one"></div>
+<h2>뒤집어도 그대로인 말</h2><div class="list" id="same"></div>
+<h2>어떤 글자가 뒤집히나</h2>
+<p>한글 11,172자 가운데 180자만 뒤집어도 읽힙니다. ㄱ은 ㄴ이 되고, ㅗ는 ㅜ, ㅛ는 ㅠ가 됩니다. ㄹ, ㅁ, ㅇ, ㅍ, ㅡ는 그대로입니다. 받침이 꼭 있어야 하고, ㅏ나 ㅣ처럼 옆에 서는 홀소리가 있으면 뒤집었을 때 자리가 맞지 않습니다.</p>
+<p class="sub">표제어에는 옛말, 외국어의 한글 표기, 토씨도 들어 있습니다. 표준국어대사전으로는 확인하지 않았습니다. 논문과 곰국은 예전부터 알려진 말장난이고, 여기서 한 일은 다른 짝을 모두 찾아본 것입니다. 자료: <a href="https://dumps.wikimedia.org/kowiktionary/">한국어 위키낱말사전 표제어 목록</a>. 코드와 설명은 <a href="https://github.com/iamtalker/upside-down-hangul">GitHub</a>에 있습니다.</p>
+</main><script src="flip.js"></script><script>
+const $=i=>document.getElementById(i),big=$('big');
+function put(s){big.classList.remove('on');big.replaceChildren(...[...s].map(c=>{if(flipOne(c)!==null)return c;const e=document.createElement('i');e.textContent=c;return e}));say(s)}
+function say(s){const f=flip(s),bad=[...new Set([...s].filter(c=>flipOne(c)===null))];
+$('msg').textContent=!s?'':f===null?`${bad.join(', ')} 때문에 뒤집으면 읽을 수 없습니다.`:f===s?'뒤집어도 그대로입니다.':big.classList.contains('on')?`뒤집으니 '${f}'${f.charCodeAt(f.length-1)%28===(0xAC00+8)%28?'로':'으로'} 읽힙니다.`:'눌러서 뒤집어 보세요.'}
+big.onclick=()=>{big.classList.toggle('on');say($('t').value.trim())};
+$('t').oninput=()=>put($('t').value.trim());
+const add=(id,label,w)=>{const b=document.createElement('button');b.className='w';b.textContent=label;b.onclick=()=>{$('t').value=w;put(w);big.scrollIntoView({block:'center'});setTimeout(()=>big.click(),500)};$(id).append(b)};
+fetch('data/pairs.json').then(r=>r.json()).then(d=>{for(const [a,b] of d.pairs)add(a.length>1?'long':'one',`${a} ↔ ${b}`,a);d.same.forEach(w=>add('same',w,w))});put('논문');
+</script></body></html>
