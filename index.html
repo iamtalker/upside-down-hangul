@@ -7,7 +7,8 @@
 input{font:inherit;font-size:1.2rem;width:100%;max-width:340px;padding:8px 12px;border:1px solid var(--sub);border-radius:8px;background:transparent;color:inherit}
 #big{display:block;font:inherit;color:inherit;background:none;border:0;padding:0;margin:26px auto;font-size:clamp(3rem,20vw,7rem);font-weight:700;line-height:1.25;cursor:pointer;transition:transform .7s;max-width:100%;overflow-wrap:anywhere}#big.on{transform:rotate(180deg)}#big i{font-style:normal;color:var(--hot)}
 #msg{text-align:center;min-height:3.4em}button.w{font:inherit;font-size:1.15rem;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}.list{display:flex;flex-wrap:wrap;gap:8px}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#big{transition:none}}</style></head><body><main>
+@media(prefers-reduced-motion:reduce){#big{transition:none}}</style><style>.more{margin:40px 0 0}@media print{.more{display:none!important}}</style>
+</head><body><main>
 <h1>뒤집는 한글</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
 <p>'논문'을 거꾸로 들면 '곰국'이 됩니다. 아래 글자를 눌러 뒤집어 보세요.</p>
 <button id="big" aria-describedby="msg">논문</button><p id="msg" role="status"></p>
@@ -20,6 +21,7 @@ input{font:inherit;font-size:1.2rem;width:100%;max-width:340px;padding:8px 12px;
 <h2>어떤 글자가 뒤집히나</h2>
 <p>한글 11,172자 가운데 180자만 뒤집어도 읽힙니다. ㄱ은 ㄴ이 되고, ㅗ는 ㅜ, ㅛ는 ㅠ가 됩니다. ㄹ, ㅁ, ㅇ, ㅍ, ㅡ는 그대로입니다. 받침이 꼭 있어야 하고, ㅏ나 ㅣ처럼 옆에 서는 홀소리가 있으면 뒤집었을 때 자리가 맞지 않습니다.</p>
 <p class="sub">표제어에는 옛말, 외국어의 한글 표기, 토씨도 들어 있습니다. 표준국어대사전으로는 확인하지 않았습니다. 논문과 곰국은 예전부터 알려진 말장난이고, 여기서 한 일은 다른 짝을 모두 찾아본 것입니다. 자료: <a href="https://dumps.wikimedia.org/kowiktionary/">한국어 위키낱말사전 표제어 목록</a>. 코드와 설명은 <a href="https://github.com/iamtalker/upside-down-hangul">GitHub</a>에 있습니다.</p>
+<p class="more"><a href="https://iamtalker.github.io/small-curiosities/" style="color:inherit">궁금해서 끝까지 해 본 다른 것들</a></p>
 </main><script src="flip.js"></script><script>
 const $=i=>document.getElementById(i),big=$('big');
 function put(s){big.classList.remove('on');big.replaceChildren(...[...s].map(c=>{if(flipOne(c)!==null)return c;const e=document.createElement('i');e.textContent=c;return e}));say(s)}
